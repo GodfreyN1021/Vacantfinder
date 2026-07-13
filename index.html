@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connect With Godfrey</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#182848">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Godfrey">
+<meta name="description" content="Landlords post vacancies, tenants find them first — a hyperlocal TO LET board.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+  :root{
+    --navy:#182848;
+    --navy-deep:#0f1a33;
+    --signage-red:#c1272d;
+    --cream:#f7f3ea;
+    --card:#fffdf7;
+    --ochre:#e8a33d;
+    --charcoal:#22201d;
+    --green:#3f6e52;
+    --line:#d8cfbc;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--charcoal);
+    font-family:'Archivo',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 14px),
+      linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color:var(--cream);
+    padding:38px 20px 30px;
+    position:relative;
+    overflow:hidden;
+    border-bottom:6px solid var(--signage-red);
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    top:-40px; right:-40px;
+    width:180px; height:180px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(232,163,61,0.18), transparent 70%);
+  }
+  .hero-eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--ochre);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:10px;
+  }
+  .hero-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--signage-red);}
+  .hero h1{
+    font-family:'Anton',sans-serif;
+    font-weight:400;
+    font-size:clamp(38px,11vw,54px);
+    line-height:0.92;
+    letter-spacing:0.01em;
+    margin:0 0 6px;
+    text-transform:uppercase;
+    -webkit-text-stroke:0.5px rgba(0,0,0,0.15);
+  }
+  .hero h1 span{color:var(--signage-red); -webkit-text-stroke:0.5px rgba(0,0,0,0.25);}
+  .hero p{
+    font-size:14.5px;
+    line-height:1.5;
+    max-width:46ch;
+    color:#d9dcea;
+    margin:0 0 20px;
+  }
+  .hero-stats{
+    display:flex;
+    gap:22px;
+    font-family:'JetBrains Mono',monospace;
+  }
+  .hero-stats div{display:flex; flex-direction:column;}
+  .hero-stats b{font-size:20px; color:#fff;}
+  .hero-stats span{font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:#9aa3c2;}
+
+  /* ---------- TABS ---------- */
+  .tabs{
+    display:flex;
+    position:sticky; top:0; z-index:20;
+    background:var(--cream);
+    border-bottom:2px solid var(--charcoal);
+  }
+  .tab{
+    flex:1;
+    padding:14px 8px;
+    text-align:center;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:.03em;
+    text-transform:uppercase;
+    background:none;
+    border:none;
+    cursor:pointer;
+    color:#8a8272;
+    border-bottom:3px solid transparent;
+    font-family:'Archivo',sans-serif;
+  }
+  .tab.active{color:var(--charcoal); border-bottom:3px solid var(--signage-red);}
+
+  .wrap{padding:18px 16px 60px; max-width:640px; margin:0 auto;}
+
+  /* ---------- SEARCH ---------- */
+  .search-bar{
+    display:flex; gap:8px; margin-bottom:14px;
+  }
+  .search-bar input{
+    flex:1;
+    padding:12px 14px;
+    border:2px solid var(--charcoal);
+    border-radius:3px;
+    font-family:'Archivo',sans-serif;
+    font-size:14px;
+    background:var(--card);
+  }
+  .filter-row{
+    display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; margin-bottom:18px;
+    scrollbar-width:none;
+  }
+  .filter-row::-webkit-scrollbar{display:none;}
+  .chip{
+    white-space:nowrap;
+    padding:7px 13px;
+    border:1.5px solid var(--charcoal);
+    border-radius:20px;
+    font-size:12px;
+    font-weight:600;
+    background:var(--card);
+    cursor:pointer;
+    font-family:'Archivo',sans-serif;
+  }
+  .chip.active{background:var(--charcoal); color:var(--cream);}
+
+  /* ---------- SIGNBOARD CARD ---------- */
+  .board{
+    background:var(--card);
+    border:2px solid var(--charcoal);
+    border-radius:2px;
+    padding:16px 16px 14px;
+    margin-bottom:16px;
+    position:relative;
+    box-shadow:5px 5px 0 rgba(24,40,72,0.08);
+  }
+  .board::before{
+    content:"";
+    position:absolute;
+    top:10px; left:-6px;
+    width:12px; height:12px;
+    background:var(--ochre);
+    border-radius:50%;
+    border:2px solid var(--charcoal);
+  }
+  .board-top{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:8px;
+  }
+  .board-type{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--green);
+    font-weight:700;
+    background:rgba(63,110,82,0.1);
+    padding:3px 8px;
+    border-radius:3px;
+    display:inline-block;
+  }
+  .board-price{
+    font-family:'Anton',sans-serif;
+    font-size:22px;
+    color:var(--signage-red);
+    white-space:nowrap;
+  }
+  .board-price small{font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--charcoal); font-weight:600;}
+  .board h3{
+    font-family:'Archivo',sans-serif;
+    font-weight:800;
+    font-size:17px;
+    margin:0 0 3px;
+  }
+  .board .loc{
+    font-size:12.5px;
+    color:#6b6455;
+    margin-bottom:8px;
+    display:flex;
+    align-items:center;
+    gap:5px;
+  }
+  .board p.desc{
+    font-size:13.5px;
+    line-height:1.5;
+    color:#3d3a33;
+    margin:0 0 12px;
+  }
+  .board-footer{
+    display:flex; justify-content:space-between; align-items:center;
+    border-top:1px dashed var(--line);
+    padding-top:10px;
+  }
+  .board-footer .contact{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    font-weight:600;
+  }
+  .btn-call{
+    background:var(--navy);
+    color:#fff;
+    border:none;
+    padding:9px 16px;
+    border-radius:3px;
+    font-weight:700;
+    font-size:12.5px;
+    letter-spacing:.03em;
+    text-transform:uppercase;
+    cursor:pointer;
+    font-family:'Archivo',sans-serif;
+  }
+  .btn-call:active{transform:translateY(1px);}
+
+  .empty{
+    text-align:center;
+    padding:50px 20px;
+    color:#8a8272;
+  }
+  .empty b{display:block; font-family:'Anton',sans-serif; font-size:20px; color:var(--charcoal); margin-bottom:6px; text-transform:uppercase;}
+
+  /* ---------- FORM ---------- */
+  .form-card{
+    background:var(--card);
+    border:2px solid var(--charcoal);
+    border-radius:2px;
+    padding:20px 18px 22px;
+    box-shadow:5px 5px 0 rgba(24,40,72,0.08);
+  }
+  .form-card h2{
+    font-family:'Anton',sans-serif;
+    text-transform:uppercase;
+    font-size:22px;
+    margin:0 0 4px;
+  }
+  .form-card .sub{font-size:12.5px; color:#6b6455; margin-bottom:18px;}
+  label{
+    display:block;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--navy);
+    margin:14px 0 6px;
+  }
+  label:first-of-type{margin-top:0;}
+  input, select, textarea{
+    width:100%;
+    padding:11px 12px;
+    border:1.5px solid var(--charcoal);
+    border-radius:3px;
+    font-family:'Archivo',sans-serif;
+    font-size:14px;
+    background:#fff;
+  }
+  textarea{resize:vertical; min-height:70px;}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .submit-btn{
+    width:100%;
+    margin-top:20px;
+    background:var(--signage-red);
+    color:#fff;
+    border:none;
+    padding:14px;
+    border-radius:3px;
+    font-weight:800;
+    font-size:14px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    cursor:pointer;
+    font-family:'Archivo',sans-serif;
+  }
+  .submit-btn:active{transform:translateY(1px);}
+  .submit-btn:disabled{opacity:0.6;}
+  .notice{
+    font-size:11.5px;
+    color:#6b6455;
+    background:rgba(232,163,61,0.15);
+    border:1px solid var(--ochre);
+    border-radius:4px;
+    padding:9px 11px;
+    margin-top:14px;
+    line-height:1.5;
+  }
+  .toast{
+    position:fixed;
+    bottom:20px; left:50%;
+    transform:translateX(-50%) translateY(80px);
+    background:var(--charcoal);
+    color:#fff;
+    padding:12px 20px;
+    border-radius:6px;
+    font-size:13px;
+    font-weight:600;
+    z-index:100;
+    transition:transform 0.3s ease;
+    max-width:90%;
+    text-align:center;
+  }
+  .toast.show{transform:translateX(-50%) translateY(0);}
+  .loading{text-align:center; padding:40px; color:#8a8272; font-size:13px;}
+
+  /* ---------- CONTACT STRIP ---------- */
+  .contact-strip{
+    background:var(--green);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:10px 14px;
+    font-size:13px;
+    font-weight:700;
+    text-align:center;
+    flex-wrap:wrap;
+  }
+  .contact-strip a{
+    color:#fff;
+    text-decoration:underline;
+    text-underline-offset:2px;
+  }
+  .contact-strip .wa-btn{
+    background:#fff;
+    color:var(--green);
+    border-radius:20px;
+    padding:5px 12px;
+    text-decoration:none;
+    font-size:12px;
+    letter-spacing:.02em;
+  }
+
+  /* ---------- ADMIN ---------- */
+  .admin-login{
+    max-width:340px;
+    margin:30px auto;
+    background:var(--card);
+    border:2px solid var(--charcoal);
+    border-radius:2px;
+    padding:24px 20px;
+    box-shadow:5px 5px 0 rgba(24,40,72,0.08);
+    text-align:center;
+  }
+  .admin-login .lock{font-size:26px; margin-bottom:8px;}
+  .admin-login h2{
+    font-family:'Anton',sans-serif;
+    text-transform:uppercase;
+    font-size:19px;
+    margin:0 0 4px;
+  }
+  .admin-login p{font-size:12.5px; color:#6b6455; margin:0 0 16px;}
+  .admin-login input{text-align:center; letter-spacing:.15em;}
+  .admin-err{color:var(--signage-red); font-size:12px; font-weight:700; margin-top:10px; display:none;}
+  .admin-bar{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:16px;
+  }
+  .admin-bar h2{font-family:'Anton',sans-serif; text-transform:uppercase; font-size:20px; margin:0;}
+  .logout-btn{
+    background:none; border:1.5px solid var(--charcoal); border-radius:20px;
+    padding:6px 12px; font-size:11px; font-weight:700; cursor:pointer; text-transform:uppercase;
+    font-family:'Archivo',sans-serif;
+  }
+  .admin-row{
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+    background:var(--card); border:1.5px solid var(--charcoal); border-radius:3px;
+    padding:12px 14px; margin-bottom:10px;
+  }
+  .admin-row .info{font-size:13px; line-height:1.4;}
+  .admin-row .info b{display:block; font-size:14px;}
+  .admin-row .info span{color:#6b6455; font-size:12px;}
+  .del-btn{
+    background:var(--signage-red); color:#fff; border:none; border-radius:3px;
+    padding:8px 12px; font-size:11px; font-weight:700; text-transform:uppercase; cursor:pointer;
+    font-family:'Archivo',sans-serif; white-space:nowrap;
+  }
+
+  /* ---------- REPORT ---------- */
+  .report-link{
+    background:none; border:none; color:#9a9284; font-size:11.5px;
+    text-decoration:underline; cursor:pointer; font-family:'Archivo',sans-serif;
+    padding:0; margin-top:8px;
+  }
+  .modal-overlay{
+    display:none; position:fixed; inset:0; background:rgba(15,26,51,0.55);
+    z-index:200; align-items:flex-end; justify-content:center;
+  }
+  .modal-overlay.show{display:flex;}
+  .modal-sheet{
+    background:var(--cream); width:100%; max-width:480px;
+    border-radius:14px 14px 0 0; padding:22px 20px 26px;
+    border-top:3px solid var(--signage-red);
+  }
+  .modal-sheet h3{
+    font-family:'Anton',sans-serif; text-transform:uppercase; font-size:19px; margin:0 0 4px;
+  }
+  .modal-sheet p{font-size:12.5px; color:#6b6455; margin:0 0 16px;}
+  .reason-list{display:flex; flex-direction:column; gap:8px; margin-bottom:14px;}
+  .reason-opt{
+    text-align:left; padding:11px 14px; border:1.5px solid var(--charcoal); border-radius:6px;
+    background:var(--card); font-family:'Archivo',sans-serif; font-size:13.5px; font-weight:600;
+    cursor:pointer;
+  }
+  .reason-opt.selected{background:var(--charcoal); color:#fff;}
+  .modal-actions{display:flex; gap:10px;}
+  .modal-actions button{flex:1;}
+  .cancel-btn{
+    background:none; border:1.5px solid var(--charcoal); border-radius:3px;
+    padding:12px; font-weight:700; font-size:13px; text-transform:uppercase; cursor:pointer;
+    font-family:'Archivo',sans-serif;
+  }
+  .report-badge{
+    display:inline-flex; align-items:center; gap:4px;
+    background:rgba(193,39,45,0.12); color:var(--signage-red);
+    font-size:10.5px; font-weight:800; letter-spacing:.03em; text-transform:uppercase;
+    padding:3px 8px; border-radius:20px; margin-top:6px;
+  }
+  .admin-row{flex-direction:column; align-items:stretch;}
+  .admin-row .row-top{display:flex; justify-content:space-between; align-items:center; gap:10px;}
+  .report-reasons{
+    margin-top:8px; padding-top:8px; border-top:1px dashed var(--line);
+    font-size:11.5px; color:#6b6455; line-height:1.6;
+  }
+  .admin-actions{display:flex; gap:8px; margin-top:10px;}
+  .dismiss-btn{
+    background:none; border:1.5px solid var(--green); color:var(--green);
+    border-radius:3px; padding:8px 12px; font-size:11px; font-weight:700;
+    text-transform:uppercase; cursor:pointer; font-family:'Archivo',sans-serif;
+  }
+
+  /* ---------- FEATURE ---------- */
+  .feature-toggle{
+    display:flex; align-items:center; gap:10px;
+    border:1.5px dashed var(--ochre); border-radius:6px;
+    padding:12px 14px; margin-top:18px; cursor:pointer;
+    background:rgba(232,163,61,0.08);
+  }
+  .feature-toggle input{width:auto; margin:0;}
+  .feature-toggle .ft-text b{display:block; font-size:13.5px;}
+  .feature-toggle .ft-text span{font-size:11.5px; color:#6b6455;}
+  .feature-pay-box{
+    display:none; margin-top:12px; padding:14px; border-radius:6px;
+    background:var(--navy); color:#fff; font-size:13px; line-height:1.6;
+  }
+  .feature-pay-box.show{display:block;}
+  .feature-pay-box b{color:var(--ochre); font-family:'JetBrains Mono',monospace; font-size:15px;}
+  .board.featured{
+    border-color:var(--ochre); border-width:2.5px;
+    box-shadow:5px 5px 0 rgba(232,163,61,0.25);
+  }
+  .featured-badge{
+    display:inline-flex; align-items:center; gap:4px;
+    background:var(--ochre); color:var(--charcoal);
+    font-size:10.5px; font-weight:800; letter-spacing:.03em; text-transform:uppercase;
+    padding:3px 9px; border-radius:20px; margin-bottom:8px;
+  }
+  .pending-badge{
+    display:inline-block;
+    background:rgba(24,40,72,0.1); color:var(--navy);
+    font-size:10.5px; font-weight:800; letter-spacing:.03em; text-transform:uppercase;
+    padding:3px 9px; border-radius:20px; margin-top:6px;
+  }
+  .approve-btn{
+    background:var(--green); color:#fff; border:none; border-radius:3px;
+    padding:8px 12px; font-size:11px; font-weight:700; text-transform:uppercase; cursor:pointer;
+    font-family:'Archivo',sans-serif;
+  }
+  .admin-section-title{
+    font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.1em;
+    text-transform:uppercase; color:#6b6455; margin:22px 0 10px;
+  }
+  .admin-section-title:first-child{margin-top:0;}
+  .unlock-btn{
+    background:var(--ochre); color:var(--charcoal); border:none;
+    padding:9px 16px; border-radius:3px; font-weight:700; font-size:12.5px;
+    letter-spacing:.03em; text-transform:uppercase; cursor:pointer;
+    font-family:'Archivo',sans-serif; white-space:nowrap;
+  }
+  .locked-contact{
+    font-size:12.5px; color:#8a8272; font-weight:600;
+    display:flex; align-items:center; gap:5px;
+  }
+  .code-log{
+    font-family:'JetBrains Mono',monospace; font-size:12px;
+    background:var(--card); border:1.5px solid var(--charcoal); border-radius:3px;
+    padding:10px 12px; margin-bottom:8px; line-height:1.6;
+  }
+  .code-log b{color:var(--signage-red);}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow"><span class="dot"></span>HYPERLOCAL &middot; VACANCIES</div>
+  <h1>CONNECT<br>WITH <span>GODFREY</span></h1>
+  <p>Landlords post the vacancy. Tenants find it first. No agents, no guesswork — just what's actually open right now.</p>
+  <div class="hero-stats">
+    <div><b id="statCount">0</b><span>Open listings</span></div>
+    <div><b id="statAreas">0</b><span>Areas</span></div>
+  </div>
+</div>
+
+<div class="contact-strip">
+  <span>Run by Godfrey &middot; questions, verification, or help with a listing:</span>
+  <a class="wa-btn" href="https://wa.me/254706556864" target="_blank" rel="noopener">WhatsApp 0706 556 864</a>
+</div>
+
+<button id="installBtn" style="display:none; width:100%; border:none; background:var(--ochre); color:var(--charcoal); font-family:'Archivo',sans-serif; font-weight:800; font-size:13px; letter-spacing:.03em; text-transform:uppercase; padding:11px; cursor:pointer;">
+  📲 Install this app on your phone
+</button>
+
+<div class="tabs">
+  <button class="tab active" data-tab="browse">Browse</button>
+  <button class="tab" data-tab="post">Post a vacancy</button>
+  <button class="tab" data-tab="admin">Admin</button>
+</div>
+
+<div class="wrap">
+
+  <!-- BROWSE -->
+  <div id="browsePane">
+    <div class="search-bar">
+      <input id="searchInput" type="text" placeholder="Search area, e.g. Nyanchwa, Kisii town...">
+    </div>
+    <div class="filter-row" id="filterRow">
+      <button class="chip active" data-type="all">All</button>
+      <button class="chip" data-type="Bedsitter">Bedsitter</button>
+      <button class="chip" data-type="Single Room">Single Room</button>
+      <button class="chip" data-type="1 Bedroom">1 Bedroom</button>
+      <button class="chip" data-type="2 Bedroom">2 Bedroom</button>
+      <button class="chip" data-type="House">House</button>
+    </div>
+    <div id="listings"><div class="loading">Loading listings…</div></div>
+    <div class="notice">Can't find what you need, or spot a listing that looks off? Message Godfrey on WhatsApp: <a href="https://wa.me/254706556864" target="_blank" rel="noopener">0706 556 864</a>.</div>
+  </div>
+
+  <!-- POST -->
+  <div id="postPane" style="display:none;">
+    <div class="form-card">
+      <h2>Post a vacancy</h2>
+      <div class="sub">Your listing goes live on this board immediately, visible to anyone who opens it.</div>
+
+      <label>House type</label>
+      <select id="f_type">
+        <option>Bedsitter</option>
+        <option>Single Room</option>
+        <option>1 Bedroom</option>
+        <option>2 Bedroom</option>
+        <option>3+ Bedroom</option>
+        <option>House</option>
+      </select>
+
+      <label>Area / estate</label>
+      <input id="f_location" type="text" placeholder="e.g. Nyanchwa, Kisii">
+
+      <div class="row2">
+        <div>
+          <label>Rent (KES / month)</label>
+          <input id="f_price" type="number" placeholder="6000">
+        </div>
+        <div>
+          <label>Your phone</label>
+          <input id="f_phone" type="tel" placeholder="07XX XXX XXX">
+        </div>
+      </div>
+
+      <label>Description</label>
+      <textarea id="f_desc" placeholder="Water, electricity, distance to road, security, etc."></textarea>
+
+      <label>Your name</label>
+      <input id="f_name" type="text" placeholder="Landlord / caretaker name">
+
+      <label class="feature-toggle" for="f_feature">
+        <input type="checkbox" id="f_feature">
+        <span class="ft-text">
+          <b>⭐ Feature this listing — KES 50</b>
+          <span>Pins your listing to the top with a gold badge, so tenants see it first.</span>
+        </span>
+      </label>
+      <div class="feature-pay-box" id="featurePayBox">
+        Send <b>KES 50</b> via M-Pesa to <b>0706 556 864</b> (Send Money to phone number).<br><br>
+        Enter the M-Pesa confirmation code below, then post your listing — it'll show as "pending" until Godfrey confirms the payment and marks it Featured.
+        <input id="f_featureCode" type="text" placeholder="M-Pesa code, e.g. QCH7XXXXXX" style="margin-top:10px; text-transform:uppercase;">
+      </div>
+
+      <button class="submit-btn" id="submitBtn">Post vacancy</button>
+      <div class="notice">This board is shared — every listing you post is visible to every tenant who opens this page.</div>
+      <div class="notice">🔒 Your phone number is hidden by default. Tenants pay KES 30 to unlock it — you don't need to do anything for this, it's automatic.</div>
+      <div class="notice">Need help posting or verifying your listing? Reach Godfrey on WhatsApp: <a href="https://wa.me/254706556864" target="_blank" rel="noopener">0706 556 864</a>.</div>
+    </div>
+  </div>
+
+  <!-- ADMIN -->
+  <div id="adminPane" style="display:none;">
+    <div id="adminLoginBox" class="admin-login">
+      <div class="lock">🔒</div>
+      <h2>Admin access</h2>
+      <p>Enter the admin password to manage listings.</p>
+      <input id="adminPassword" type="password" placeholder="Password" inputmode="numeric">
+      <button class="submit-btn" id="adminLoginBtn" style="margin-top:12px;">Log in</button>
+      <div class="admin-err" id="adminErr">Incorrect password. Try again.</div>
+    </div>
+
+    <div id="adminPanelBox" style="display:none;">
+      <div class="admin-bar">
+        <h2>Manage listings</h2>
+        <button class="logout-btn" id="adminLogoutBtn">Log out</button>
+      </div>
+      <div id="adminList"></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="modal-overlay" id="unlockModal">
+  <div class="modal-sheet">
+    <h3>Unlock this contact</h3>
+    <p>Pay <b>KES 30</b> via M-Pesa to <b>0706 556 864</b> (Send Money to phone number), then enter the confirmation code below to reveal the landlord's number.</p>
+    <input id="unlockCodeInput" type="text" placeholder="M-Pesa confirmation code" style="margin-bottom:14px; text-transform:uppercase;">
+    <div class="modal-actions">
+      <button class="cancel-btn" id="unlockCancelBtn">Cancel</button>
+      <button class="submit-btn" id="unlockSubmitBtn" style="margin-top:0;" disabled>Unlock contact</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="reportModal">
+  <div class="modal-sheet">
+    <h3>Report this listing</h3>
+    <p>Let Godfrey know what's wrong — he'll review and remove it if needed.</p>
+    <div class="reason-list" id="reasonList">
+      <button class="reason-opt" data-reason="Fake or scam">Fake or scam</button>
+      <button class="reason-opt" data-reason="Already rented">Already rented</button>
+      <button class="reason-opt" data-reason="Wrong price or details">Wrong price or details</button>
+      <button class="reason-opt" data-reason="Can't reach landlord">Can't reach landlord</button>
+      <button class="reason-opt" data-reason="Other">Other</button>
+    </div>
+    <div class="modal-actions">
+      <button class="cancel-btn" id="reportCancelBtn">Cancel</button>
+      <button class="submit-btn" id="reportSubmitBtn" style="margin-top:0;" disabled>Submit report</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+// ============================================================
+// SUPABASE CONFIG — fill these in from your project settings:
+// Supabase Dashboard → Project Settings → API
+// ============================================================
+const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';      // e.g. https://xxxxx.supabase.co
+const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';     // the "anon public" key, NOT the service_role key
+
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const listingsEl = document.getElementById('listings');
+const statCount = document.getElementById('statCount');
+const statAreas = document.getElementById('statAreas');
+let allListings = [];
+let activeFilter = 'all';
+const unlockedListings = new Set();
+
+// ---- Supabase row <-> app object mapping ----
+// The app uses camelCase field names internally; Postgres columns are snake_case.
+function rowToListing(row){
+  return {
+    id: row.id,
+    type: row.type,
+    location: row.location,
+    price: row.price,
+    phone: row.phone,
+    desc: row.desc,
+    name: row.name,
+    featured: row.featured,
+    featureRequested: row.feature_requested,
+    featureCode: row.feature_code,
+    createdAt: new Date(row.created_at).getTime()
+  };
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+// ---- Unlock contact modal ----
+let unlockTargetId = null;
+const unlockModal = document.getElementById('unlockModal');
+const unlockCodeInput = document.getElementById('unlockCodeInput');
+const unlockSubmitBtn = document.getElementById('unlockSubmitBtn');
+
+function openUnlockModal(listingId){
+  unlockTargetId = listingId;
+  unlockCodeInput.value = '';
+  unlockSubmitBtn.disabled = true;
+  unlockModal.classList.add('show');
+}
+function closeUnlockModal(){
+  unlockModal.classList.remove('show');
+  unlockTargetId = null;
+}
+document.getElementById('unlockCancelBtn').addEventListener('click', closeUnlockModal);
+unlockModal.addEventListener('click', (e)=>{ if(e.target === unlockModal) closeUnlockModal(); });
+unlockCodeInput.addEventListener('input', ()=>{
+  unlockSubmitBtn.disabled = unlockCodeInput.value.trim().length < 4;
+});
+
+unlockSubmitBtn.addEventListener('click', async ()=>{
+  const code = unlockCodeInput.value.trim().toUpperCase();
+  if(!unlockTargetId || code.length < 4) return;
+  unlockSubmitBtn.disabled = true;
+  unlockSubmitBtn.textContent = 'Unlocking…';
+  try{
+    const { error } = await sb.from('unlocks').insert({ listing_id: unlockTargetId, code });
+    if(error) throw error;
+    unlockedListings.add(unlockTargetId);
+    closeUnlockModal();
+    showToast('Contact unlocked.');
+    render();
+  }catch(e){
+    console.error(e);
+    showToast('Could not unlock right now. Try again.');
+  }finally{
+    unlockSubmitBtn.textContent = 'Unlock contact';
+  }
+});
+
+// ---- Feature toggle ----
+document.getElementById('f_feature').addEventListener('change', (e)=>{
+  document.getElementById('featurePayBox').classList.toggle('show', e.target.checked);
+});
+
+// ---- Report modal ----
+let reportTargetId = null;
+let reportSelectedReason = null;
+const reportModal = document.getElementById('reportModal');
+
+function openReportModal(listingId){
+  reportTargetId = listingId;
+  reportSelectedReason = null;
+  document.querySelectorAll('.reason-opt').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('reportSubmitBtn').disabled = true;
+  reportModal.classList.add('show');
+}
+function closeReportModal(){
+  reportModal.classList.remove('show');
+  reportTargetId = null;
+}
+document.getElementById('reportCancelBtn').addEventListener('click', closeReportModal);
+reportModal.addEventListener('click', (e)=>{ if(e.target === reportModal) closeReportModal(); });
+
+document.getElementById('reasonList').addEventListener('click', (e)=>{
+  if(e.target.classList.contains('reason-opt')){
+    document.querySelectorAll('.reason-opt').forEach(b=>b.classList.remove('selected'));
+    e.target.classList.add('selected');
+    reportSelectedReason = e.target.dataset.reason;
+    document.getElementById('reportSubmitBtn').disabled = false;
+  }
+});
+
+document.getElementById('reportSubmitBtn').addEventListener('click', async ()=>{
+  if(!reportTargetId || !reportSelectedReason) return;
+  const btn = document.getElementById('reportSubmitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+  try{
+    const { error } = await sb.from('reports').insert({ listing_id: reportTargetId, reason: reportSelectedReason });
+    if(error) throw error;
+    closeReportModal();
+    showToast('Thanks — Godfrey will review this listing.');
+  }catch(e){
+    console.error(e);
+    showToast('Could not send report. Try again.');
+  }finally{
+    btn.textContent = 'Submit report';
+  }
+});
+
+// ---- Tabs ----
+const ADMIN_PASSWORD = '41709578';
+let isAdmin = false;
+
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    const which = tab.dataset.tab;
+    document.getElementById('browsePane').style.display = which === 'browse' ? 'block':'none';
+    document.getElementById('postPane').style.display = which === 'post' ? 'block':'none';
+    document.getElementById('adminPane').style.display = which === 'admin' ? 'block':'none';
+    if(which === 'browse') loadListings();
+    if(which === 'admin') showAdminState();
+  });
+});
+
+function showAdminState(){
+  document.getElementById('adminLoginBox').style.display = isAdmin ? 'none':'block';
+  document.getElementById('adminPanelBox').style.display = isAdmin ? 'block':'none';
+  document.getElementById('adminPassword').value = '';
+  document.getElementById('adminErr').style.display = 'none';
+  if(isAdmin) loadAdminListings();
+}
+
+document.getElementById('adminLoginBtn').addEventListener('click', ()=>{
+  const val = document.getElementById('adminPassword').value.trim();
+  if(val === ADMIN_PASSWORD){
+    isAdmin = true;
+    showAdminState();
+  }else{
+    document.getElementById('adminErr').style.display = 'block';
+  }
+});
+document.getElementById('adminPassword').addEventListener('keydown', (e)=>{
+  if(e.key === 'Enter') document.getElementById('adminLoginBtn').click();
+});
+
+document.getElementById('adminLogoutBtn').addEventListener('click', ()=>{
+  isAdmin = false;
+  showAdminState();
+});
+
+async function loadAdminListings(){
+  const adminList = document.getElementById('adminList');
+  adminList.innerHTML = '<div class="loading">Loading listings…</div>';
+  try{
+    const [listingsRes, reportsRes, unlocksRes] = await Promise.all([
+      sb.from('listings').select('*').order('created_at', { ascending: false }),
+      sb.from('reports').select('*').order('created_at', { ascending: false }),
+      sb.from('unlocks').select('*').order('created_at', { ascending: false })
+    ]);
+    if(listingsRes.error) throw listingsRes.error;
+    if(reportsRes.error) throw reportsRes.error;
+    if(unlocksRes.error) throw unlocksRes.error;
+
+    const listings = (listingsRes.data || []).map(rowToListing);
+    if(listings.length === 0){
+      adminList.innerHTML = '<div class="empty"><b>No listings yet</b>Nothing to manage right now.</div>';
+      return;
+    }
+
+    const reports = (reportsRes.data || []).map(r => ({
+      id: r.id, listingId: r.listing_id, reason: r.reason, createdAt: new Date(r.created_at).getTime()
+    }));
+    const reportsByListing = {};
+    reports.forEach(r=>{
+      if(!reportsByListing[r.listingId]) reportsByListing[r.listingId] = [];
+      reportsByListing[r.listingId].push(r);
+    });
+
+    const unlocks = (unlocksRes.data || []).map(u => ({
+      id: u.id, listingId: u.listing_id, code: u.code, createdAt: new Date(u.created_at).getTime()
+    }));
+    const listingsById = {};
+    listings.forEach(l => listingsById[l.id] = l);
+
+    listings.sort((a,b)=>{
+      const ra = (reportsByListing[a.id]||[]).length;
+      const rb = (reportsByListing[b.id]||[]).length;
+      if(rb !== ra) return rb - ra;
+      return b.createdAt - a.createdAt;
+    });
+
+    const pending = listings.filter(l => l.featureRequested && !l.featured);
+
+    function rowHtml(l){
+      const myReports = reportsByListing[l.id] || [];
+      const reasonsHtml = myReports.length ? `
+        <div class="report-reasons">
+          ${myReports.map(r=>`🚩 ${escapeHtml(r.reason)} &middot; ${timeAgo(r.createdAt)}`).join('<br>')}
+        </div>` : '';
+      const statusBadges = `
+        ${myReports.length ? `<div class="report-badge">🚩 ${myReports.length} report${myReports.length>1?'s':''}</div>` : ''}
+        ${l.featured ? `<div class="featured-badge" style="margin-top:6px;">⭐ Featured</div>` : ''}
+        ${l.featureRequested && !l.featured ? `<div class="pending-badge">⏳ Feature payment pending — code: ${escapeHtml(l.featureCode || '—')}</div>` : ''}
+      `;
+      const featureAction = l.featured
+        ? `<button class="dismiss-btn" data-unfeature-id="${escapeHtml(l.id)}">Unfeature</button>`
+        : (l.featureRequested ? `<button class="approve-btn" data-approve-id="${escapeHtml(l.id)}">Approve feature (KES 50)</button>` : '');
+      return `
+        <div class="admin-row">
+          <div class="row-top">
+            <div class="info">
+              <b>${escapeHtml(l.location)} — ${escapeHtml(l.type)}</b>
+              <span>KES ${Number(l.price).toLocaleString()} &middot; ${escapeHtml(l.phone)} &middot; ${timeAgo(l.createdAt)}</span>
+              ${statusBadges}
+            </div>
+            <button class="del-btn" data-id="${escapeHtml(l.id)}">Remove</button>
+          </div>
+          ${reasonsHtml}
+          <div class="admin-actions">
+            ${featureAction}
+            ${myReports.length ? `<button class="dismiss-btn" data-dismiss-id="${escapeHtml(l.id)}">Dismiss reports</button>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    let html = '';
+    if(pending.length){
+      html += `<div class="admin-section-title">⏳ Pending feature requests (${pending.length})</div>`;
+      html += pending.map(rowHtml).join('');
+    }
+    if(unlocks.length){
+      html += `<div class="admin-section-title">💰 Contact unlock payments — KES 30 each (${unlocks.length})</div>`;
+      html += unlocks.slice(0, 30).map(u => {
+        const l = listingsById[u.listingId];
+        const label = l ? `${escapeHtml(l.location)} — ${escapeHtml(l.type)}` : 'Listing removed';
+        return `<div class="code-log">Code: <b>${escapeHtml(u.code)}</b> &middot; ${label} &middot; ${timeAgo(u.createdAt)}</div>`;
+      }).join('');
+    }
+    html += `<div class="admin-section-title">All listings (${listings.length})</div>`;
+    html += listings.map(rowHtml).join('');
+    adminList.innerHTML = html;
+
+    adminList.querySelectorAll('.approve-btn').forEach(btn=>{
+      btn.addEventListener('click', async ()=>{
+        btn.disabled = true;
+        btn.textContent = 'Approving…';
+        const id = btn.dataset.approveId;
+        try{
+          const { error } = await sb.from('listings').update({ featured: true }).eq('id', id);
+          if(error) throw error;
+          showToast('Listing marked as Featured.');
+          loadAdminListings();
+        }catch(e){
+          console.error(e);
+          showToast('Could not approve. Try again.');
+          btn.disabled = false;
+          btn.textContent = 'Approve feature (KES 50)';
+        }
+      });
+    });
+
+    adminList.querySelectorAll('[data-unfeature-id]').forEach(btn=>{
+      btn.addEventListener('click', async ()=>{
+        btn.disabled = true;
+        btn.textContent = '…';
+        const id = btn.dataset.unfeatureId;
+        try{
+          const { error } = await sb.from('listings').update({ featured: false, feature_requested: false }).eq('id', id);
+          if(error) throw error;
+          showToast('Listing unfeatured.');
+          loadAdminListings();
+        }catch(e){
+          console.error(e);
+          showToast('Could not update. Try again.');
+          btn.disabled = false;
+          btn.textContent = 'Unfeature';
+        }
+      });
+    });
+
+    adminList.querySelectorAll('.del-btn').forEach(btn=>{
+      btn.addEventListener('click', async ()=>{
+        btn.disabled = true;
+        btn.textContent = '…';
+        try{
+          // reports/unlocks rows are removed automatically via "on delete cascade"
+          const { error } = await sb.from('listings').delete().eq('id', btn.dataset.id);
+          if(error) throw error;
+          showToast('Listing removed.');
+          loadAdminListings();
+        }catch(e){
+          console.error(e);
+          showToast('Could not remove listing. Try again.');
+          btn.disabled = false;
+          btn.textContent = 'Remove';
+        }
+      });
+    });
+
+    adminList.querySelectorAll('.dismiss-btn').forEach(btn=>{
+      btn.addEventListener('click', async ()=>{
+        btn.disabled = true;
+        btn.textContent = 'Dismissing…';
+        const id = btn.dataset.dismissId;
+        try{
+          const { error } = await sb.from('reports').delete().eq('listing_id', id);
+          if(error) throw error;
+          showToast('Reports dismissed.');
+          loadAdminListings();
+        }catch(e){
+          console.error(e);
+          showToast('Could not dismiss reports. Try again.');
+          btn.disabled = false;
+          btn.textContent = 'Dismiss reports';
+        }
+      });
+    });
+  }catch(e){
+    console.error(e);
+    adminList.innerHTML = '<div class="empty"><b>Could not load listings</b>Please try again in a moment.</div>';
+  }
+}
+
+// ---- Filters ----
+document.getElementById('filterRow').addEventListener('click', (e)=>{
+  if(e.target.classList.contains('chip')){
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+    e.target.classList.add('active');
+    activeFilter = e.target.dataset.type;
+    render();
+  }
+});
+document.getElementById('searchInput').addEventListener('input', render);
+
+function timeAgo(ts){
+  const diff = Date.now() - ts;
+  const mins = Math.floor(diff/60000);
+  if(mins < 1) return 'just now';
+  if(mins < 60) return mins+'m ago';
+  const hrs = Math.floor(mins/60);
+  if(hrs < 24) return hrs+'h ago';
+  const days = Math.floor(hrs/24);
+  return days+'d ago';
+}
+
+function render(){
+  const query = document.getElementById('searchInput').value.trim().toLowerCase();
+  let filtered = allListings.filter(l=>{
+    const matchesType = activeFilter === 'all' || l.type === activeFilter;
+    const matchesQuery = !query || (l.location+' '+l.desc+' '+l.type).toLowerCase().includes(query);
+    return matchesType && matchesQuery;
+  });
+  filtered.sort((a,b)=>{
+    if(!!b.featured !== !!a.featured) return (b.featured?1:0) - (a.featured?1:0);
+    return b.createdAt - a.createdAt;
+  });
+
+  statCount.textContent = allListings.length;
+  statAreas.textContent = new Set(allListings.map(l=>l.location.toLowerCase())).size;
+
+  if(filtered.length === 0){
+    listingsEl.innerHTML = `<div class="empty"><b>Nothing here yet</b>Be the first to post a vacancy in this area, or try a different search.</div>`;
+    return;
+  }
+
+  listingsEl.innerHTML = filtered.map(l => `
+    <div class="board${l.featured ? ' featured':''}">
+      ${l.featured ? '<div class="featured-badge">⭐ Featured</div>' : ''}
+      <div class="board-top">
+        <span class="board-type">${escapeHtml(l.type)}</span>
+        <div class="board-price">${Number(l.price).toLocaleString()}<br><small>KES / MONTH</small></div>
+      </div>
+      <h3>${escapeHtml(l.location)}</h3>
+      <div class="loc">📍 Posted ${timeAgo(l.createdAt)} by ${escapeHtml(l.name||'Landlord')}</div>
+      <p class="desc">${escapeHtml(l.desc || 'No further details provided.')}</p>
+      ${unlockedListings.has(l.id) ? `
+        <div class="board-footer">
+          <span class="contact">📞 ${escapeHtml(l.phone)}</span>
+          <button class="btn-call" onclick="window.open('tel:${escapeHtml(l.phone)}')">Call</button>
+        </div>
+      ` : `
+        <div class="board-footer">
+          <span class="locked-contact">🔒 Contact hidden</span>
+          <button class="unlock-btn" data-unlock-id="${escapeHtml(l.id)}">Unlock — KES 30</button>
+        </div>
+      `}
+      <button class="report-link" data-report-id="${escapeHtml(l.id)}">Report this listing</button>
+    </div>
+  `).join('');
+
+  listingsEl.querySelectorAll('.report-link').forEach(btn=>{
+    btn.addEventListener('click', ()=> openReportModal(btn.dataset.reportId));
+  });
+  listingsEl.querySelectorAll('.unlock-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=> openUnlockModal(btn.dataset.unlockId));
+  });
+}
+
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+async function loadListings(){
+  listingsEl.innerHTML = '<div class="loading">Loading listings…</div>';
+  try{
+    const { data, error } = await sb
+      .from('listings')
+      .select('*')
+      .order('created_at', { ascending: false });
+    if(error) throw error;
+    allListings = (data || []).map(rowToListing);
+    render();
+  }catch(e){
+    console.error(e);
+    listingsEl.innerHTML = '<div class="empty"><b>Could not load listings</b>Please try again in a moment.</div>';
+  }
+}
+
+// ---- Submit ----
+document.getElementById('submitBtn').addEventListener('click', async ()=>{
+  const type = document.getElementById('f_type').value;
+  const location = document.getElementById('f_location').value.trim();
+  const price = document.getElementById('f_price').value;
+  const phone = document.getElementById('f_phone').value.trim();
+  const desc = document.getElementById('f_desc').value.trim();
+  const name = document.getElementById('f_name').value.trim();
+
+  if(!location || !price || !phone){
+    showToast('Please fill in area, rent, and phone number.');
+    return;
+  }
+
+  const wantsFeature = document.getElementById('f_feature').checked;
+  const featureCode = document.getElementById('f_featureCode').value.trim().toUpperCase();
+  if(wantsFeature && featureCode.length < 4){
+    showToast('Please enter your M-Pesa confirmation code to feature this listing.');
+    return;
+  }
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Posting…';
+
+  const payload = {
+    type, location, price: Number(price), phone, desc, name,
+    feature_requested: wantsFeature,
+    featured: false,
+    feature_code: wantsFeature ? featureCode : null
+  };
+
+  try{
+    const { error } = await sb.from('listings').insert(payload);
+    if(error) throw error;
+    showToast('Vacancy posted! Tenants can see it now.');
+    document.getElementById('f_location').value = '';
+    document.getElementById('f_price').value = '';
+    document.getElementById('f_phone').value = '';
+    document.getElementById('f_desc').value = '';
+    document.getElementById('f_name').value = '';
+    document.getElementById('f_feature').checked = false;
+    document.getElementById('f_featureCode').value = '';
+    document.getElementById('featurePayBox').classList.remove('show');
+    document.querySelector('.tab[data-tab="browse"]').click();
+  }catch(e){
+    console.error(e);
+    showToast('Could not post right now. Please try again.');
+  }finally{
+    btn.disabled = false;
+    btn.textContent = 'Post vacancy';
+  }
+});
+
+loadListings();
+
+// ---- PWA install ----
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+
+let deferredInstallPrompt = null;
+const installBtn = document.getElementById('installBtn');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  installBtn.style.display = 'block';
+});
+
+installBtn.addEventListener('click', async () => {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  const choice = await deferredInstallPrompt.userChoice;
+  if (choice.outcome === 'accepted') {
+    showToast('Installed! Find it on your home screen.');
+  }
+  deferredInstallPrompt = null;
+  installBtn.style.display = 'none';
+});
+
+window.addEventListener('appinstalled', () => {
+  installBtn.style.display = 'none';
+});
+</script>
+
+</body>
+</html>
